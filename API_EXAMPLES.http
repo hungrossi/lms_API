@@ -1,0 +1,269 @@
+# Quick Start Examples for LMS API
+# Use these examples to test the API endpoints
+
+## 1. Authentication
+
+### Register a new user
+POST http://localhost:8000/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "username": "john_doe",
+  "full_name": "John Doe",
+  "password": "SecurePassword123"
+}
+
+### Login
+POST http://localhost:8000/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+email=student@example.com&password=SecurePassword123
+
+### SSO Login
+POST http://localhost:8000/auth/sso
+Content-Type: application/json
+
+{
+  "email": "sso_user@example.com",
+  "username": "sso_user",
+  "full_name": "SSO User"
+}
+
+## 2. Learner Portal
+
+### Get Dashboard
+GET http://localhost:8000/learner/dashboard
+Authorization: Bearer <your-jwt-token>
+
+### Get List of Courses
+GET http://localhost:8000/learner/courses
+Authorization: Bearer <your-jwt-token>
+
+### Get Course Details
+GET http://localhost:8000/learner/courses/1
+Authorization: Bearer <your-jwt-token>
+
+### Get AI Conversations
+GET http://localhost:8000/learner/ai/conversations
+Authorization: Bearer <your-jwt-token>
+
+### Create New Chat Conversation
+POST http://localhost:8000/learner/ai/conversations
+Authorization: Bearer <your-jwt-token>
+Content-Type: application/json
+
+{
+  "course_id": 1
+}
+
+### Add Message to Conversation
+POST http://localhost:8000/learner/ai/conversations/1/messages
+Authorization: Bearer <your-jwt-token>
+Content-Type: application/json
+
+{
+  "message": "How do I solve this problem?",
+  "sender": "user"
+}
+
+### Get Remedial Plans
+GET http://localhost:8000/learner/remedial
+Authorization: Bearer <your-jwt-token>
+
+### Get Retention Data
+GET http://localhost:8000/learner/retention
+Authorization: Bearer <your-jwt-token>
+
+### Generate Quiz
+POST http://localhost:8000/learner/quiz/generate
+Authorization: Bearer <your-jwt-token>
+Content-Type: application/json
+
+{
+  "course_id": 1,
+  "topic_id": 1,
+  "num_questions": 10
+}
+
+### Submit Quiz
+POST http://localhost:8000/learner/quiz/1/submit
+Authorization: Bearer <your-jwt-token>
+Content-Type: application/json
+
+{
+  "answers": [
+    {
+      "question_id": 1,
+      "answer": "Option A",
+      "time_spent": 120
+    },
+    {
+      "question_id": 2,
+      "answer": "Option B",
+      "time_spent": 90
+    }
+  ]
+}
+
+### Generate Summary
+POST http://localhost:8000/learner/summary/generate?course_id=1&chapter_id=1
+Authorization: Bearer <your-jwt-token>
+
+## 3. Admin Portal
+
+### Get Admin Dashboard
+GET http://localhost:8000/admin/dashboard
+Authorization: Bearer <admin-jwt-token>
+
+### List Questions
+GET http://localhost:8000/admin/questions?skip=0&limit=100
+Authorization: Bearer <admin-jwt-token>
+
+### Get Performance Analytics
+GET http://localhost:8000/admin/analytics/weakness
+Authorization: Bearer <admin-jwt-token>
+
+### Get Content Maturity
+GET http://localhost:8000/admin/analytics/content-maturity
+Authorization: Bearer <admin-jwt-token>
+
+### Get Search Spaces
+GET http://localhost:8000/admin/search-spaces
+Authorization: Bearer <admin-jwt-token>
+
+### Get Bloom Configuration
+GET http://localhost:8000/admin/config/bloom
+Authorization: Bearer <admin-jwt-token>
+
+### Get Business Rules
+GET http://localhost:8000/admin/config/rules
+Authorization: Bearer <admin-jwt-token>
+
+### Generate Question
+POST http://localhost:8000/admin/questions/generate
+Authorization: Bearer <admin-jwt-token>
+Content-Type: application/json
+
+{
+  "text": "What is the capital of France?",
+  "question_type": "multiple_choice",
+  "bloom_level": "remember",
+  "difficulty": "easy",
+  "topic_id": 1,
+  "options": [
+    {"text": "Paris", "is_correct": true, "order": 1},
+    {"text": "Lyon", "is_correct": false, "order": 2},
+    {"text": "Marseille", "is_correct": false, "order": 3},
+    {"text": "Nice", "is_correct": false, "order": 4}
+  ]
+}
+
+### Update Question
+PATCH http://localhost:8000/admin/questions/1
+Authorization: Bearer <admin-jwt-token>
+Content-Type: application/json
+
+{
+  "text": "Updated question text",
+  "question_type": "true_false"
+}
+
+### Bulk Approve Questions
+POST http://localhost:8000/admin/questions/bulk-approve
+Authorization: Bearer <admin-jwt-token>
+Content-Type: application/json
+
+{
+  "question_ids": [1, 2, 3, 4, 5]
+}
+
+### Reindex Search Space
+POST http://localhost:8000/admin/search-spaces/1/reindex
+Authorization: Bearer <admin-jwt-token>
+
+### Update Bloom Config
+PUT http://localhost:8000/admin/config/bloom/1
+Authorization: Bearer <admin-jwt-token>
+Content-Type: application/json
+
+{
+  "pass_threshold": 75.0,
+  "weight": 1.0
+}
+
+### Update Business Rule
+PATCH http://localhost:8000/admin/config/rules/1
+Authorization: Bearer <admin-jwt-token>
+Content-Type: application/json
+
+{
+  "rule_logic": "Updated rule logic",
+  "is_enabled": true
+}
+
+## 4. Manager Portal
+
+### Get Team Overview
+GET http://localhost:8000/manager/team/overview
+Authorization: Bearer <manager-jwt-token>
+
+### Get Team Risk Analysis
+GET http://localhost:8000/manager/team/risk
+Authorization: Bearer <manager-jwt-token>
+
+### Get Team Analytics
+GET http://localhost:8000/manager/team/analytics
+Authorization: Bearer <manager-jwt-token>
+
+## 5. Internal APIs
+
+### UPSERT Retention Scores
+POST http://localhost:8000/internal/ai/retention-scores
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "topic_id": 1,
+  "week_number": 1,
+  "retention_percentage": 85.5
+}
+
+### Insert Attempt Details
+POST http://localhost:8000/internal/ai/attempt-details
+Content-Type: application/json
+
+{
+  "details": [
+    {
+      "quiz_session_id": 1,
+      "question_id": 1,
+      "user_answer": "Option A",
+      "is_correct": true,
+      "time_spent_seconds": 120
+    }
+  ]
+}
+
+### Log Sync Completion
+POST http://localhost:8000/internal/nifi/sync-complete
+Content-Type: application/json
+
+{
+  "source": "sap",
+  "entity_type": "users",
+  "status": "completed"
+}
+
+## Testing with curl
+
+# Get JWT token
+TOKEN=$(curl -s -X POST http://localhost:8000/auth/login \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "email=student@example.com&password=SecurePassword123" | jq -r '.access_token')
+
+echo "Token: $TOKEN"
+
+# Use token in subsequent requests
+curl -X GET http://localhost:8000/learner/dashboard \
+  -H "Authorization: Bearer $TOKEN"
